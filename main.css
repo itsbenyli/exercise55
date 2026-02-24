@@ -1,0 +1,87 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes flash_anim {
+    0% { background: #000; }
+    50% { background: #1a0033; }
+    100% { background: #000; }
+}
+.main-bg-flash {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: flash_anim 4s infinite;
+    z-index: -1;
+}
+
+@keyframes box_color_anim {
+    0% { background: #ff00ff; }
+    50% { background: #00ffff; }
+    100% { background: #ff00ff; }
+}
+.main-box {
+    width: 100px;
+    height: 100px;
+    animation: box_color_anim 3s infinite linear;
+    z-index: 5;
+}
+
+@keyframes rotate_anim {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.main-cross {
+    position: absolute;
+    width: 200px;
+    height: 10px;
+    background: #00ff00;
+    animation: rotate_anim 3s linear infinite;
+}
+
+@keyframes cube_move {
+    0% { left: -50px; background: #ff0000; }
+    50% { background: #ffff00; }
+    100% { left: 110%; background: #00ff00; }
+}
+.cube {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    animation: cube_move 6s infinite linear;
+}
+.cube1 { top: 20%; }
+.cube2 { top: 60%; animation-delay: 2s; }
+
+
+@media (min-width: 1200px) {
+    .main-box { width: 150px; height: 150px; }
+    .cube { width: 50px; height: 50px; }
+}
+
+
+@media (max-width: 800px) {
+    .main-box { width: 80px; height: 80px; }
+    .main-cross { opacity: 0.5; }
+}
+
+@media (max-width: 500px) {
+    body {
+        justify-content: center;
+        align-items: center; 
+    }
+    .main-cross { width: 120px; }
+    .main-box { width: 70px; height: 70px; }
+    .cube {
+        width: 20px;
+        height: 20px;
+        animation-duration: 3s; 
+    }
+}
